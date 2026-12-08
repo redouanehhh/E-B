@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lancer sa boutique en ligne – Ebook à swiper</title>
+<meta name="claude:search" content="Ebook en français pour débuter en e-commerce, présenté en pages à faire glisser de gauche à droite, sans défilement vertical. Treize pages : niche, produit, fournisseurs, boutique, trafic, légal, plan de 30 jours, avec cases à cocher et calculateur de marge. Style sobre bleu et jaune.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#0f1b2d;--muted:#51607a;--line:#cfd8e3;--acc:#2447f5;--hi:#ffd23f;--onacc:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1320;--card:#141e30;--ink:#e8edf5;--muted:#9fb0c9;--line:#26344d;--acc:#8ea2ff;--onacc:#0c1320}}
+:root[data-theme="dark"]{--bg:#0c1320;--card:#141e30;--ink:#e8edf5;--muted:#9fb0c9;--line:#26344d;--acc:#8ea2ff;--onacc:#0c1320}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 "Source Serif 4",Georgia,serif;display:grid;grid-template-rows:auto 1fr auto}
+h1,h2,button,.k,.tick,.calc,.top{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 0;font-size:14px;color:var(--muted)}
+#bar{height:4px;background:var(--line);margin:10px 20px 0;border-radius:4px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+#pager{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;min-height:0}
+#pager::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:22px 24px 12px;display:flex;flex-direction:column;justify-content:center}
+.in{max-width:620px;width:100%;margin:0 auto}
+.k{display:inline-block;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;margin-bottom:12px}
+h1{font-size:clamp(40px,11vw,72px);line-height:.98;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+h1 span{background:linear-gradient(transparent 62%,var(--hi) 62%)}
+h2{font-size:clamp(28px,7vw,40px);line-height:1.08;margin:0 0 14px;font-weight:700}
+p{margin:0 0 12px}
+.lead{font-size:20px;color:var(--muted)}
+ul{padding-left:20px;margin:0 0 12px}
+li{margin-bottom:7px}
+.box{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--hi);border-radius:6px;padding:12px 16px;margin:10px 0}
+.tick{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin-top:10px;font-size:16px}
+.tick label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.tick input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.hint{margin-top:18px;color:var(--muted);font:15px "Bricolage Grotesque",Arial,sans-serif}
+.calc{background:var(--ink);color:var(--bg);border-radius:12px;padding:16px}
+.calc .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calc label{font-size:13px;display:block}
+.calc input{width:100%;font:inherit;font-size:17px;padding:7px;border-radius:6px;border:2px solid transparent;background:var(--bg);color:var(--ink)}
+.calc input:focus-visible{outline:3px solid var(--hi)}
+#out{margin-top:12px;font-weight:700;font-size:17px}
+#out small{display:block;font-weight:500;opacity:.9;margin-top:3px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 20px 14px}
+button{font-size:16px;font-weight:700;background:var(--acc);color:var(--onacc);border:0;border-radius:99px;min-width:48px;height:44px;padding:0 18px;cursor:pointer}
+button:disabled{opacity:.3;cursor:default}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+button.g2{background:transparent;color:var(--muted);font-weight:500;font-size:14px;padding:0 8px}
+#dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+#dots i.on{background:var(--acc);transform:scale(1.35)}
+@media (prefers-reduced-motion:reduce){#pager{scroll-behavior:auto}#bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="top"><span>Boutique en ligne : le guide</span><span id="cnt"></span></div>
+<div id="bar"><i></i></div>
+<div id="pager" tabindex="0" aria-label="Pages de l’ebook"></div>
+<nav aria-label="Navigation">
+<button id="prev" aria-label="Page précédente" type="button">‹</button>
+<div id="dots"></div>
+<button id="next" aria-label="Page suivante" type="button">›</button>
+</nav>
+<script>
+var P=[
+{k:"Ebook",t:"Lancer sa <span>boutique en ligne</span> de zéro",p:"Du premier choix de produit à la première vente, en 13 pages. Glisse vers la gauche pour avancer.",cover:1},
+{k:"Chapitre 1",t:"Comprendre l’e-commerce",p:"Vendre en ligne, c’est une chaîne : produit, boutique, trafic, livraison, service client. Cinq modèles pour démarrer :",l:["<b>Dropshipping :</b> peu de capital, marge de 10 à 30 %","<b>Stock en propre :</b> marge de 30 à 60 %, argent immobilisé","<b>Marque privée :</b> marge élevée, minimums de commande","<b>Impression à la demande :</b> peu de risque, concurrence forte","<b>Produits numériques :</b> marge très haute, il faut un savoir-faire"],c:["J’ai choisi mon modèle de départ","Je connais mon budget maximum"]},
+{k:"Chapitre 2",t:"Choisir sa niche",p:"Une niche, c’est un public précis avec un problème ou une passion précise. « Vêtements » est trop large. « Accessoires de randonnée pour débutants » est une niche.",box:"Cherche des idées dans les meilleures ventes des marketplaces, les tendances de recherche et les avis négatifs de produits existants.",c:["J’ai listé 10 idées de produits","Je décris mon client idéal en deux phrases"]},
+{k:"Chapitre 2",t:"Les critères d’un bon produit",l:["Il résout un problème ou répond à une envie claire","Il est léger, peu fragile, facile à expédier","Il se vend entre 25 et 80 €, au moins 3 fois son coût d’achat","Il se montre en photo ou en vidéo en quelques secondes","Il évite les réglementations lourdes (cosmétiques, électronique, alimentaire)"],c:["J’ai gardé 3 produits qui passent ces critères"]},
+{k:"Chapitre 3",t:"Valider avant de dépenser",p:"Avant de créer la boutique ou d’acheter du stock, vérifie trois choses :",l:["<b>La demande :</b> recherches, ventes des concurrents, réactions sur les réseaux","<b>La rentabilité :</b> ton calcul, pub comprise (page suivante)","<b>La différence :</b> meilleure offre, meilleur emballage, meilleure garantie"],c:["J’ai analysé 5 concurrents directs"]},
+{k:"Chapitre 3",t:"Calculateur de marge",calc:1,c:["J’ai calculé ma marge nette avec la pub"]},
+{k:"Chapitre 4",t:"Fournisseurs et logistique",p:"Ton fournisseur décide de ta qualité, de tes délais et de ta réputation. Commande toujours un échantillon avant de vendre.",l:["Demande le délai réel jusqu’au client","Vérifie la politique de retour et le minimum de commande","Préfère l’Europe si tu veux des livraisons rapides","Garde un fournisseur de secours"],c:["J’ai contacté 3 fournisseurs","J’ai testé un échantillon"]},
+{k:"Chapitre 5",t:"Créer sa boutique",p:"Pour un premier projet, la simplicité gagne : une solution clé en main comme Shopify, ou WooCommerce si tu veux plus de contrôle.",l:["Accueil, produit, panier, paiement","À propos, contact, livraison et retours","Mentions légales, CGV, confidentialité, cookies","Un site rapide sur mobile et un paiement en deux clics"],c:["Ma boutique est en ligne","J’ai testé une vraie commande sur téléphone"]},
+{k:"Chapitre 6",t:"Marque et fiches produit",p:"Une marque, c’est une promesse claire et un ton cohérent : un nom simple, deux couleurs, une police.",l:["Un titre qui dit ce que c’est et pour qui","De vraies photos sous plusieurs angles, plus une vidéo courte","Les bénéfices d’abord, les caractéristiques ensuite","Les réponses aux objections : taille, délai, retour, garantie"],box:"N’invente jamais d’avis clients : c’est interdit et ça se voit.",c:["Ma première fiche produit est complète"]},
+{k:"Chapitre 7",t:"Trouver ses clients",p:"Une boutique sans trafic ne vend rien. Commence par un ou deux canaux, pas six.",l:["<b>Vidéos courtes :</b> montre le produit en situation, publie souvent","<b>Publicité :</b> petit budget, plusieurs visuels, assez de données avant de décider","<b>Email :</b> collecte dès le jour 1 et relance les paniers abandonnés","<b>SEO :</b> lent au début, durable ensuite"],c:["J’ai choisi mon canal principal","J’ai publié mes 10 premiers contenus"]},
+{k:"Chapitre 8",t:"Légal et statut",p:"Il faut en général un statut d’entreprise adapté, la gestion de la TVA, des CGV, des mentions légales et le respect du droit de rétractation (14 jours en Europe pour la vente à distance).",box:"Les règles dépendent de ton pays et évoluent : vérifie sur les sites officiels ou demande à un expert-comptable avant de vendre.",c:["Mon statut et ma TVA sont réglés"]},
+{k:"Chapitre 9",t:"Les chiffres à suivre",l:["<b>Taux de conversion :</b> commandes ÷ visites","<b>Panier moyen :</b> chiffre d’affaires ÷ commandes","<b>Coût d’acquisition :</b> dépenses pub ÷ nouveaux clients","<b>Taux de retour</b> et avis clients"],p:"Quand un produit est rentable, augmente le budget par paliers, propose des packs et fidélise : un client qui rachète coûte moins cher qu’un nouveau.",c:["Je suis ces 4 chiffres chaque semaine"]},
+{k:"Chapitre 10",t:"Plan des 30 jours",l:["<b>Semaine 1 :</b> niche, produits, concurrents, marges","<b>Semaine 2 :</b> échantillon, boutique, pages légales","<b>Semaine 3 :</b> photos, vidéos, fiche produit, premier test pub","<b>Semaine 4 :</b> analyser, corriger, couper ce qui ne marche pas"],box:"Les premières semaines servent à apprendre, pas à gagner. Garde un budget que tu peux te permettre de perdre.",c:["J’ai fait ma première vente","J’ai reçu mon premier avis client"],reset:1}
+];
+var pg=document.getElementById("pager"),dots=document.getElementById("dots"),K="ebook-swipe-v1",st={},n=0;
+try{st=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){st={}}
+function f(x){return x.toFixed(2).replace(".",",")+" €"}
+P.forEach(function(d,i){
+var h='<div class="in">'+(d.cover?'':'<span class="k">'+d.k+'</span>')+(d.cover?'<h1>'+d.t+'</h1>':'<h2>'+d.t+'</h2>');
+if(d.p)h+='<p'+(d.cover?' class="lead"':'')+'>'+d.p+'</p>';
+if(d.l)h+='<ul>'+d.l.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>';
+if(d.box)h+='<div class="box">'+d.box+'</div>';
+if(d.calc)h+='<div class="calc"><div class="g"><div><label for="pv">Prix de vente TTC (€)</label><input id="pv" type="number" min="0" step="0.01" value="39"></div><div><label for="cp">Coût produit (€)</label><input id="cp" type="number" min="0" step="0.01" value="10"></div><div><label for="lv">Livraison à ta charge (€)</label><input id="lv" type="number" min="0" step="0.01" value="4"></div><div><label for="tv">TVA (%)</label><input id="tv" type="number" min="0" step="0.1" value="20"></div><div><label for="fp">Frais de paiement (%)</label><input id="fp" type="number" min="0" step="0.1" value="3"></div><div><label for="pb">Pub par vente (€)</label><input id="pb" type="number" min="0" step="0.01" value="12"></div></div><div id="out" aria-live="polite"></div></div>';
+if(d.c)h+='<div class="tick">'+d.c.map(function(x,j){return'<label><input type="checkbox" data-k="'+i+'-'+j+'"> '+x+'</label>'}).join('')+'</div>';
+if(d.reset)h+='<p class="hint"><button class="g2" id="reset" type="button">Réinitialiser ma progression</button></p>';
+if(d.cover)h+='<p class="hint">Ceci est une introduction pédagogique, pas un conseil juridique ou financier.</p>';
+var s=document.createElement("section");s.className="pg";s.innerHTML=h+'</div>';pg.appendChild(s);
+var b=document.createElement("i");dots.appendChild(b)});
+document.querySelectorAll(".tick input").forEach(function(b){b.checked=!!st[b.dataset.k];b.addEventListener("change",function(){st[b.dataset.k]=b.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}})});
+function v(i){return parseFloat(document.getElementById(i).value)||0}
+function calc(){var pv=v("pv"),ht=pv/(1+v("tv")/100),m=ht-v("cp")-v("lv")-pv*v("fp")/100,mn=m-v("pb"),r=v("pb")>0?(pv/v("pb")).toFixed(2).replace(".",","):"–",be=m>0?(pv/m).toFixed(2).replace(".",","):"–";
+document.getElementById("out").innerHTML="Marge nette par vente : "+f(mn)+(ht>0?" ("+(mn/ht*100).toFixed(0)+" % du HT)":"")+"<small>Marge avant pub : "+f(m)+". ROAS actuel : "+r+". ROAS minimum pour ne pas perdre d’argent : "+be+".</small>"+(mn<0?"<small>Tu perds de l’argent sur chaque vente : revois ton prix, ton coût ou ta pub.</small>":"")}
+["pv","cp","lv","tv","fp","pb"].forEach(function(i){document.getElementById(i).addEventListener("input",calc)});calc();
+var rs=document.getElementById("reset");if(rs)rs.addEventListener("click",function(){st={};try{localStorage.removeItem(K)}catch(e){}document.querySelectorAll(".tick input").forEach(function(b){b.checked=false})});
+function go(d){pg.scrollBy({left:d*pg.clientWidth,behavior:"smooth"})}
+function upd(){n=Math.round(pg.scrollLeft/pg.clientWidth);n=Math.max(0,Math.min(P.length-1,n));
+[].forEach.call(dots.children,function(e,i){e.className=i===n?"on":""});
+document.getElementById("cnt").textContent=(n+1)+" / "+P.length;
+document.querySelector("#bar i").style.width=((n+1)/P.length*100)+"%";
+document.getElementById("prev").disabled=n===0;document.getElementById("next").disabled=n===P.length-1}
+pg.addEventListener("scroll",function(){clearTimeout(pg._t);pg._t=setTimeout(upd,40)});
+document.getElementById("prev").onclick=function(){go(-1)};document.getElementById("next").onclick=function(){go(1)};
+document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+upd();
+</script>
+</body>
+</html>
